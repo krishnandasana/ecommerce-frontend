@@ -6,16 +6,26 @@ document.addEventListener("DOMContentLoaded", () => {
     const anchors = document.querySelectorAll('a');
     anchors.forEach(anchor => {
         anchor.addEventListener('click', function (e) {
+            const rawHref = this.getAttribute('href');
             const targetUrl = this.href;
             const currentHost = window.location.host;
 
-            // Allow native behavior for external links or anchor jumps
-            if (!targetUrl || !targetUrl.includes(currentHost) || targetUrl.includes('#')) {
-                return;
+            // Allow native behavior for external links, empty links, or anchor jumps within the page
+            if (!rawHref || rawHref.startsWith('#') || (!rawHref.startsWith('/') && !rawHref.startsWith('./') && !rawHref.includes('.html') && rawHref !== '')) {
+                if (targetUrl && !targetUrl.includes(currentHost)) {
+                    return; // External link
+                }
+                if (rawHref && rawHref.startsWith('#')) return; // Hash jump
             }
 
-            e.preventDefault();
-            window.smoothNavigate(targetUrl);
+            // Special handling if href is simply '#'
+            if (rawHref === '#') return;
+
+            // Prevent default only if we are actually navigating to a new page
+            if (rawHref && (rawHref.includes('.html') || rawHref === '/' || rawHref === 'index.html')) {
+                e.preventDefault();
+                window.smoothNavigate(rawHref);
+            }
         });
     });
 });

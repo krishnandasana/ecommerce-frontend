@@ -12,106 +12,139 @@
     <link rel="preconnect" href="https://fakestoreapi.com">
     <link rel="stylesheet" href="styles/main.css">
     <style>
+        body {
+            background-color: var(--clr-bg-main);
+        }
+
         .checkout-container {
-            max-width: 1000px;
-            margin: 40px auto;
-            padding: 0 20px;
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 0 24px;
             display: grid;
             grid-template-columns: 2fr 1fr;
-            gap: 30px;
+            gap: 40px;
         }
 
         .checkout-card {
-            background: #fff;
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+            background: var(--clr-surface);
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-elevation);
+            border: 1px solid rgba(0, 0, 0, 0.05);
         }
 
         .checkout-card h2 {
             font-size: 24px;
-            color: #1a1a2e;
-            margin-bottom: 25px;
-            border-bottom: 2px solid #f0f0f0;
-            padding-bottom: 10px;
+            color: var(--clr-text-main);
+            margin-bottom: 30px;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+            padding-bottom: 12px;
         }
 
         .form-row {
             display: flex;
-            gap: 20px;
-            margin-bottom: 20px;
+            gap: 24px;
+            margin-bottom: 24px;
         }
 
         .form-group {
             flex: 1;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .form-row .form-group {
+            margin-bottom: 0;
         }
 
         .form-group label {
             display: block;
-            font-weight: 500;
+            font-weight: 600;
             margin-bottom: 8px;
-            color: #4a4a4a;
+            color: var(--clr-text-main);
+            font-size: 14px;
         }
 
         .form-group input,
         .form-group select {
             width: 100%;
-            padding: 12px 15px;
-            border: 1px solid #ddd;
-            border-radius: 10px;
+            padding: 16px 20px;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            background: var(--clr-surface);
+            font-family: var(--font-family);
             font-size: 16px;
-            transition: all 0.3s ease;
+            color: var(--clr-text-main);
+            border-radius: var(--radius-md);
             outline: none;
+            transition: var(--trans-smooth);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .form-group select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1em;
+            padding-right: 40px;
         }
 
         .form-group input:focus,
         .form-group select:focus {
-            border-color: #ff6f00;
-            box-shadow: 0 0 10px rgba(255, 111, 0, 0.2);
+            border-color: var(--clr-primary);
+            box-shadow: 0 0 0 3px rgba(100, 108, 255, 0.15);
+            transform: translateY(-2px);
         }
 
         /* Summary Sidebar */
         .summary-card {
-            background: #fdfdfd;
-            border: 1px solid #eee;
+            background: var(--clr-surface);
+            position: sticky;
+            top: 100px;
+            height: fit-content;
         }
 
         .summary-row {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 15px;
+            margin-bottom: 16px;
             font-size: 16px;
-            color: #666;
+            color: var(--clr-text-muted);
         }
 
         .summary-total {
-            font-size: 20px;
-            font-weight: 700;
-            color: #ff3b3b;
-            border-top: 2px solid #f0f0f0;
-            padding-top: 15px;
-            margin-top: 15px;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--clr-text-main);
+            border-top: 2px solid rgba(0, 0, 0, 0.05);
+            padding-top: 24px;
+            margin-top: 24px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .summary-total span:last-child {
+            color: var(--clr-primary);
         }
 
         .place-order-btn {
             width: 100%;
-            padding: 15px;
-            background: linear-gradient(135deg, #11998e, #38ef7d);
-            color: #fff;
+            padding: 18px;
+            background: var(--grad-brand);
+            color: var(--clr-text-light);
             border: none;
-            border-radius: 25px;
+            border-radius: var(--radius-full);
             font-size: 18px;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 10px 20px rgba(56, 239, 125, 0.3);
-            margin-top: 20px;
+            transition: var(--trans-spring);
+            box-shadow: 0 10px 20px rgba(100, 108, 255, 0.25);
+            margin-top: 30px;
         }
 
         .place-order-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 25px rgba(56, 239, 125, 0.4);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px rgba(100, 108, 255, 0.4);
         }
 
         /* Success Modal */
@@ -121,50 +154,98 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(5px);
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
             display: none;
             align-items: center;
             justify-content: center;
             z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+            opacity: 1;
         }
 
         .modal-content {
-            background: white;
-            padding: 40px;
-            border-radius: 20px;
+            background: var(--clr-surface);
+            padding: 50px 40px;
+            border-radius: var(--radius-lg);
             text-align: center;
-            max-width: 400px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
-            animation: bounceIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-width: 450px;
+            box-shadow: var(--shadow-elevation);
+            transform: scale(0.8);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .modal-overlay.show .modal-content {
+            transform: scale(1);
         }
 
         .modal-content h3 {
-            font-size: 28px;
-            color: #11998e;
-            margin-top: 20px;
+            font-size: 32px;
+            color: var(--clr-text-main);
+            margin-top: 24px;
+            font-weight: 800;
         }
 
-        @keyframes bounceIn {
-            0% {
-                transform: scale(0.8);
-                opacity: 0;
-            }
-
-            100% {
-                transform: scale(1);
-                opacity: 1;
-            }
+        .modal-content p {
+            color: var(--clr-text-muted);
+            margin: 16px 0 24px;
+            font-size: 16px;
+            line-height: 1.5;
         }
 
-        @media (max-width: 768px) {
+        .modal-order-id {
+            font-size: 16px;
+            font-weight: 600;
+            background: var(--clr-surface-dim);
+            padding: 12px 20px;
+            border-radius: var(--radius-md);
+            color: var(--clr-text-main);
+            margin-bottom: 30px;
+            display: inline-block;
+        }
+
+        .modal-btn {
+            padding: 16px 32px;
+            background: var(--clr-text-main);
+            color: var(--clr-text-light);
+            border: none;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: var(--trans-spring);
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            background: var(--grad-brand);
+        }
+
+        @media (max-width: 900px) {
             .checkout-container {
                 grid-template-columns: 1fr;
             }
 
+            .summary-card {
+                position: static;
+            }
+        }
+
+        @media (max-width: 600px) {
             .form-row {
                 flex-direction: column;
-                gap: 0;
+                gap: 24px;
+            }
+
+            .checkout-card {
+                padding: 24px;
             }
         }
     </style>
@@ -282,14 +363,11 @@
     <!-- Success Modal -->
     <div class="modal-overlay" id="successModal">
         <div class="modal-content">
-            <div style="font-size: 60px;">🎉</div>
+            <div style="font-size: 64px; margin-bottom: 10px;">🎉</div>
             <h3>Order Confirmed!</h3>
-            <p style="color: #666; margin: 15px 0;">Thank you for shopping with ShopEase.</p>
-            <p style="font-size: 14px; background: #f0f0f0; padding: 10px; border-radius: 8px;">Order ID: #<span
-                    id="orderIdTarget"></span></p>
-            <button onclick="window.smoothNavigate('index.html')"
-                style="margin-top: 25px; padding: 10px 25px; background: #1a1a2e; color: white; border: none; border-radius: 20px; cursor: pointer;">Return
-                to Home</button>
+            <p>Thank you for shopping with ShopEase. Your premium selection is being prepared for dispatch.</p>
+            <div class="modal-order-id">Order ID: #<span id="orderIdTarget"></span></div>
+            <button onclick="window.smoothNavigate('index.html')" class="modal-btn">Return to Home</button>
         </div>
     </div>
 

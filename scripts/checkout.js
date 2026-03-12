@@ -62,7 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         // Show Success Modal
-        modal.style.display = "flex";
+        modal.classList.add("show");
     });
 
 });

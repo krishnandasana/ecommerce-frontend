@@ -64,26 +64,32 @@ async function loadCart() {
                 const itemDiv = document.createElement("div");
                 itemDiv.className = "cart-item";
                 itemDiv.innerHTML = `
-          <img src="${product.image}" alt="${product.title}" loading="lazy">
+          <div class="cart-item-img-container">
+            <img src="${product.image}" alt="${product.title}" loading="lazy">
+          </div>
           <div class="cart-item-details">
-            <p class="cart-item-title">${product.title}</p>
-            <p style="font-size: 14px; color: #666; margin-bottom: 5px;">
+            <a href="product.html?id=${product.id}" class="cart-item-title" style="text-decoration:none;" onclick="localStorage.setItem('currentProductId', '${product.id}'); window.smoothNavigate('product.html?id=${product.id}'); return false;">${product.title}</a>
+            <p style="font-size: 14px; color: var(--clr-text-muted); margin-bottom: 5px;">
                 Size: ${size} | Color: <span style="display:inline-block; width:12px; height:12px; border-radius:50%; background:${color}; vertical-align:middle;"></span>
             </p>
-            <div class="quantity-controls">
-                <button onclick="changeCartQuantity(${index}, -1)">-</button>
-                <span>${quantity}</span>
-                <button onclick="changeCartQuantity(${index}, 1)">+</button>
+            <p class="cart-item-price">₹ ${lineTotalRs} <span style="font-size:13px; font-weight:500; color:var(--clr-text-muted);">(₹${basePriceRs} each)</span></p>
+            <div class="actions-group">
+                <div class="quantity-controls">
+                    <button onclick="changeCartQuantity(${index}, -1)">-</button>
+                    <span>${quantity}</span>
+                    <button onclick="changeCartQuantity(${index}, 1)">+</button>
+                </div>
+                <button class="remove-btn" onclick="removeFromCart(${index})">Remove</button>
             </div>
-            <p class="cart-item-price" style="margin-top: 10px;">₹ ${lineTotalRs} <span style="font-size:12px; font-weight:normal; color:#999;">(₹${basePriceRs} each)</span></p>
           </div>
-          <button class="remove-btn" onclick="removeFromCart(${index})">Remove</button>
         `;
                 cartItemsContainer.appendChild(itemDiv);
             }
         });
 
         cartTotalElement.textContent = total;
+        const subtotalElem = document.getElementById("cartSubtotalValue");
+        if (subtotalElem) subtotalElem.textContent = total;
         cartSummary.style.display = "block";
 
     } catch (error) {

@@ -70,9 +70,26 @@ onAuthStateChanged(auth, (user) => {
     isLoggedIn = false;
     userEmail = "";
     userName = "";
+
+    // Redirect if trying to access checkout while not logged in
+    if (window.location.pathname.includes('checkout.html')) {
+      sessionStorage.setItem('redirectAfterLogin', 'checkout.html');
+      window.smoothNavigate('login.html');
+      return;
+    }
   }
   updateAuthHeader();
 });
+
+// Checkout navigation based on auth
+window.goToCheckout = function () {
+  if (isLoggedIn) {
+    window.smoothNavigate('checkout.html');
+  } else {
+    sessionStorage.setItem('redirectAfterLogin', 'checkout.html');
+    window.smoothNavigate('login.html');
+  }
+};
 
 // Global Logout function
 window.logout = function () {
@@ -206,7 +223,9 @@ document.addEventListener("DOMContentLoaded", () => {
         // Firebase Login
         signInWithEmailAndPassword(auth, email.value, pass.value)
           .then((userCredential) => {
-            window.smoothNavigate("index.html");
+            const redirectUrl = sessionStorage.getItem('redirectAfterLogin') || 'index.html';
+            sessionStorage.removeItem('redirectAfterLogin');
+            window.smoothNavigate(redirectUrl);
           })
           .catch((error) => {
             console.error("Firebase Auth Login Error:", error);
@@ -276,7 +295,9 @@ document.addEventListener("DOMContentLoaded", () => {
             return updateProfile(user, {
               displayName: name.value
             }).then(() => {
-              window.smoothNavigate("index.html");
+              const redirectUrl = sessionStorage.getItem('redirectAfterLogin') || 'index.html';
+              sessionStorage.removeItem('redirectAfterLogin');
+              window.smoothNavigate(redirectUrl);
             });
           })
           .catch((error) => {
