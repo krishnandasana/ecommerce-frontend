@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your Cart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="preconnect" href="https://fakestoreapi.com">
+    <link rel="stylesheet" href="styles/main.css" />
+    <style>
+        .cart-page {
+            padding: 40px 20px;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .cart-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+        }
+
+        .cart-item-details {
+            flex-grow: 1;
+            margin-left: 20px;
+        }
+
+        .cart-item-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: #ff6f00;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .remove-btn {
+            background: #e74c3c;
+            color: #fff;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .remove-btn:hover {
+            background: #c0392b;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .quantity-controls button {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            background: #fff;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .quantity-controls span {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .cart-summary {
+            margin-top: 30px;
+            text-align: right;
+        }
+
+        .cart-total {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .checkout-btn {
+            background: #ff6f00;
+            color: #fff;
+            border: none;
+            padding: 12px 30px;
+            font-size: 18px;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+
+        .checkout-btn:hover {
+            background: #e65c00;
+        }
+
+        .continue-btn {
+            background: #1a1a2e;
+            color: #fff;
+            border: none;
+            padding: 12px 30px;
+            font-size: 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-right: 15px;
+        }
+
+        .continue-btn:hover {
+            background: #0f0f1a;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">ShopEase</a>
+            </div>
+
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#products">Products</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-right">
+                <!-- Auth & Cart Handled dynamically by auth.js -->
+                <div id="authHeaderNav"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CART SECTION -->
+    <section class="cart-page">
+        <h2 class="section-title">Your Shopping Cart</h2>
+        <div id="cartItemsContainer">
+            <p>Loading cart...</p>
+        </div>
+        <div class="cart-summary" id="cartSummary" style="display: none;">
+            <p class="cart-total">Total: ₹ <span id="cartTotal">0</span></p>
+            <a href="javascript:void(0)" onclick="window.smoothNavigate('index.html#products')"
+                class="continue-btn">Continue Shopping</a>
+            <button class="checkout-btn" onclick="window.smoothNavigate('checkout.html')">Proceed to Checkout</button>
+        </div>
+    </section>
+
+    <script type="module" src="scripts/auth.js"></script>
+    <script src="scripts/transition.js" defer></script>
+    <script src="scripts/cart.js" defer></script>
+</body>
+
+</html>

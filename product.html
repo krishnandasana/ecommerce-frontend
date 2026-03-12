@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="preconnect" href="https://fakestoreapi.com">
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+
+<body>
+
+  <!-- HEADER (Same as index.html) -->
+  <header class="header">
+    <div class="container">
+      <div class="logo">
+        <a href="index.html">ShopEase</a>
+      </div>
+
+      <nav class="nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#products">Products</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-right">
+        <!-- Auth & Cart Handled dynamically by auth.js -->
+        <div id="authHeaderNav"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PRODUCT DETAIL SECTION -->
+  <section class="product-detail">
+    <div class="detail-container" id="productDetail">
+      <!-- Product will load dynamically -->
+    </div>
+  </section>
+
+  <script type="module" src="scripts/auth.js"></script>
+  <script src="scripts/transition.js" defer></script>
+  <script src="scripts/product.js" defer></script>
+</body>
+
+</html>

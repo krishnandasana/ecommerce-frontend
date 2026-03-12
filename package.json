@@ -17,5 +17,8 @@
   "bugs": {
     "url": "https://github.com/krishnandasana/ecommerce-frontend/issues"
   },
-  "homepage": "https://github.com/krishnandasana/ecommerce-frontend#readme"
+  "homepage": "https://github.com/krishnandasana/ecommerce-frontend#readme",
+  "dependencies": {
+    "playwright": "^1.58.2"
+  }
 }
